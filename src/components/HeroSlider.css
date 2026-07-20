@@ -1,0 +1,30 @@
+.hero-title {
+    font-size: 5rem;
+    font-weight: 900;
+
+    background: linear-gradient(
+        90deg,
+        #ffd700,
+        #ffffff,
+        #ffd700,
+        #ffeb3b
+    );
+
+    background-size: 300% auto;
+
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    animation: shine 3s linear infinite;
+
+    text-shadow:
+        0 0 10px rgba(255, 215, 0, 0.4),
+        0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes shine {
+    to {
+        background-position: 300% center;
+    }
+}
