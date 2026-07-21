@@ -1,0 +1,237 @@
+// import Navbar from "../components/Navbar";
+
+// const products = [
+//   {
+//     id: 1,
+//     name: "Apple",
+//     category: "Fruits",
+//     price: 120,
+//     image: "https://via.placeholder.com/200"
+//   },
+//   {
+//     id: 2,
+//     name: "Milk",
+//     category: "Dairy",
+//     price: 60,
+//     image: "https://via.placeholder.com/200"
+//   },
+//   {
+//     id: 3,
+//     name: "Chips",
+//     category: "Snacks",
+//     price: 40,
+//     image: "https://via.placeholder.com/200"
+//   }
+// ];
+
+// function ProductPage() {
+//   return (
+//     <>
+//     <Navbar />
+
+//       {/* <h1>Products Page</h1> */}
+//     <div className="container mt-5">
+//          <div className="d-flex align-items-center justify-content-between mb-4">
+//                <h2 className="fw-bold m-0">All Products</h2>
+
+//             <select className="form-select w-auto">
+//                 <option>All Categories</option>
+//                 <option value="fruits">Fruits</option>
+//                 <option value="vegetables">Vegetables</option>
+//                 <option value="dairy">Dairy</option>
+//                 <option value="sweets">Sweets & Chocolates</option>
+//                 <option value="snacks">Snacks & Drinks</option>
+//                 <option value="dairy">Beauty & Personal Care</option>
+//                 <option value="gadgets">Gadgets</option>
+//                 <option value="icecream">Icecreams</option>
+//                 <option value="grocery">Grocery & Kitchen</option>
+//             </select>
+
+//  <div className="row g-4">
+//   {products.map((product) => (
+//     <div
+//       className="col-md-3 mb-4 col-sm-6"
+//       key={product.id}
+//     >
+//       <div className="card h-100 shadow-sm">
+
+//         {product.image} 
+
+//         <div className="card-body">
+
+//           <h5>{product.name}</h5>
+
+//           <p className="text-muted">
+//             {product.category}
+//           </p>
+
+//           <h6 className="text-success">
+//             ₹{product.price}
+//           </h6>
+
+//           <button className="btn btn-success w-100">
+//             Add to Cart
+//           </button>
+
+//         </div>
+
+//       </div>
+//     </div>
+//   ))}
+// </div>
+//         </div>
+//         </div>
+    
+//     </>
+//   );
+// }
+
+// export default ProductPage;
+
+
+import Navbar from "../components/Navbar";
+import { useEffect, useState } from "react";
+import { getAllProducts, getAllCategories } from "../services/productService";
+
+
+// const products = [
+//   {
+//     id: 1,
+//     name: "Apple",
+//     category: "Fruits",
+//     price: 120,
+//     image: "https://via.placeholder.com/200"
+//   },
+//   {
+//     id: 2,
+//     name: "Milk",
+//     category: "Dairy",
+//     price: 60,
+//     image: "https://via.placeholder.com/200"
+//   },
+//   {
+//     id: 3,
+//     name: "Chips",
+//     category: "Snacks",
+//     price: 40,
+//     image: "https://via.placeholder.com/200"
+//   },
+//    {
+//     id: 3,
+//     name: "Chips",
+//     category: "Snacks",
+//     price: 40,
+//     image: "https://via.placeholder.com/200"
+//   }
+// ];
+
+function ProductPage() {
+const [products,setProducts]=useState([]);
+const [categories,setCategories]=useState([]);
+
+useEffect(()=>{
+  loadProducts();
+  loadCategories();
+},[]);
+
+const loadProducts=async()=>{
+  try{
+    const data=await getAllProducts();
+    setProducts(data);
+  }catch(error){
+    console.error("Error fetching products:", error);
+  }
+}
+
+const loadCategories=async()=>{
+  try{
+    const data=await getAllCategories();
+    setCategories(data);
+    console.log("Categories:", data);
+  }catch(error){
+    console.error("Error fetching categories:", error);
+  }
+}
+console.log("Products:", products);
+console.log("Categories:", categories);
+  return (
+    <>
+      <Navbar />
+
+      <div className="container mt-5">
+
+        {/* Heading + Dropdown */}
+        <div className="d-flex justify-content-between align-items-center mb-3">
+
+          <h2 className="fw-bold m-0">
+            All Products
+          </h2>
+
+        <select className="form-select w-auto">
+      <option value="">All Categories</option>
+
+       {categories.map((category) => (
+      <option
+      key={category.id}
+      value={category.id}
+    >
+      {category.name}
+      </option>
+      ))}
+     </select>
+
+        </div>
+
+        {/* Product Grid */}
+        <div className="row g-3">
+
+          {products.map((product) => (
+            <div
+              className="col-lg-3 col-md-2 col-sm-5"
+              key={product.id}
+            >
+              <div className="card border-0 shadow-sm h-90"
+              style={{minHeight:"240px"}}>
+
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="card-img-top p-3"
+                  style={{
+                    height: "100px",
+                    // width: "1200px",
+                    objectFit: "contain"
+                  }}
+                />
+
+                <div className="card-body p-3">
+
+                  <h5 className="fw-bold mb-1">
+                    {product.name}
+                  </h5>
+
+                  <p className="text-muted mb-2">
+                    {product.category}
+                  </p>
+
+                  <h5 className="text-success mb-3">
+                    ₹{product.price}
+                  </h5>
+
+                  <button className="btn btn-success btn-sm p-1 w-100">
+                    Add to Cart
+                  </button>
+
+                </div>
+              </div>
+            </div>
+          ))}
+
+        </div>
+
+      </div>
+    </>
+  );
+}
+
+export default ProductPage;

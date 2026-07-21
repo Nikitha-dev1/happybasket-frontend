@@ -1,27 +1,36 @@
-import { Link } from "react-router-dom";
+import { FaShoppingCart, FaUserCircle } from "react-icons/fa";
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-success">
-      <div className="container">
-        <Link className="navbar-brand" to="/">
-          HappyBasket
-        </Link>
+    <nav className="navbar navbar-expand-lg bg-white shadow-sm px-4 py-1.5">
 
-        <div className="navbar-nav ms-auto">
-          <Link className="nav-link" to="/">
-            Home
-          </Link>
+      <h3
+        className="fw-bold text-success m-0"
+        style={{ cursor: "none" }}
+      >
+        HappyBasket 🛒
+      </h3>
 
-          <Link className="nav-link" to="/login">
-            Login
-          </Link>
+      <div className="ms-auto d-flex align-items-center gap-3">
 
-          <Link className="nav-link" to="/register">
-            Register
-          </Link>
-        </div>
+        <input
+          type="text"
+          className="form-control"
+          placeholder="Search products..."
+          style={{ width: "350px" }}
+        />
+
+        <FaShoppingCart
+          size={24}
+          style={{ cursor: "pointer" }}
+        />
+
+        <FaUserCircle
+          size={28}
+          style={{ cursor: "pointer" }}
+        />
       </div>
+
     </nav>
   );
 }

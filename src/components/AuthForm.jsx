@@ -77,20 +77,25 @@
 // export default AuthForm;
 
 
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import "./AuthForm.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 function AuthForm() {
   const location = useLocation();
   const isLogin = location.pathname === "/login";
+  const navigate=useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (isLogin) {
       toast.success("Logged in successfully ✅");
+      setTimeout(() => {
+        navigate("/products");
+      }, 1500);
     } else {
       toast.success("Registered successfully ✅");
     }
