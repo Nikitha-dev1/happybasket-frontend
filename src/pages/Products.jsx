@@ -92,42 +92,13 @@
 import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import { getAllProducts, getAllCategories } from "../services/productService";
-
-
-// const products = [
-//   {
-//     id: 1,
-//     name: "Apple",
-//     category: "Fruits",
-//     price: 120,
-//     image: "https://via.placeholder.com/200"
-//   },
-//   {
-//     id: 2,
-//     name: "Milk",
-//     category: "Dairy",
-//     price: 60,
-//     image: "https://via.placeholder.com/200"
-//   },
-//   {
-//     id: 3,
-//     name: "Chips",
-//     category: "Snacks",
-//     price: 40,
-//     image: "https://via.placeholder.com/200"
-//   },
-//    {
-//     id: 3,
-//     name: "Chips",
-//     category: "Snacks",
-//     price: 40,
-//     image: "https://via.placeholder.com/200"
-//   }
-// ];
+import {FaShoppingBasket} from 'react-icons/fa';
+import "../components/Styling.css";
 
 function ProductPage() {
 const [products,setProducts]=useState([]);
 const [categories,setCategories]=useState([]);
+const [selectedCategory,setSelectedCategory]=useState("");
 
 useEffect(()=>{
   loadProducts();
@@ -152,8 +123,17 @@ const loadCategories=async()=>{
     console.error("Error fetching categories:", error);
   }
 }
-console.log("Products:", products);
-console.log("Categories:", categories);
+// console.log("Products:", products);
+// console.log("Categories:", categories);
+
+const filteredProducts =
+  selectedCategory === ""
+    ? products
+    : products.filter(
+        (product) =>
+          product.categoryName === selectedCategory
+      );
+
   return (
     <>
       <Navbar />
@@ -167,13 +147,16 @@ console.log("Categories:", categories);
             All Products
           </h2>
 
-        <select className="form-select w-auto">
+        <select className="form-select w-auto"
+         value={selectedCategory}
+         onChange={(e)=>setSelectedCategory(e.target.value)}>
+
       <option value="">All Categories</option>
 
        {categories.map((category) => (
       <option
       key={category.id}
-      value={category.id}
+      value={category.name}
     >
       {category.name}
       </option>
@@ -184,42 +167,48 @@ console.log("Categories:", categories);
 
         {/* Product Grid */}
         <div className="row g-3">
+          {/* <div className="card-body p-3 d-flex flex-column align-items-center text-center"> */}
 
-          {products.map((product) => (
+
+          {filteredProducts.map((product) => (
             <div
               className="col-lg-3 col-md-2 col-sm-5"
               key={product.id}
             >
-              <div className="card border-0 shadow-sm h-90"
-              style={{minHeight:"240px"}}>
+              <div className="card border-1 shadow-sm h-100"
+              style={{minHeight:"240px",
+                borderColor:'green'
+              }}>
 
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="card-img-top p-3"
+                  className="card-img-top p-3 mx-auto"
                   style={{
                     height: "100px",
-                    // width: "1200px",
-                    objectFit: "contain"
+                    width: "100px",
+                    objectFit: "contain",
+                    
                   }}
                 />
 
-                <div className="card-body p-3">
+                <div className="card-body p-3 text-center" >
 
                   <h5 className="fw-bold mb-1">
                     {product.name}
                   </h5>
 
                   <p className="text-muted mb-2">
-                    {product.category}
+                    {product.categoryName}
                   </p>
 
                   <h5 className="text-success mb-3">
                     ₹{product.price}
                   </h5>
 
-                  <button className="btn btn-success btn-sm p-1 w-100">
-                    Add to Cart
+                  <button className="btn btn-success fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn">
+                <FaShoppingBasket />
+                   Add to Cart 
                   </button>
 
                 </div>
