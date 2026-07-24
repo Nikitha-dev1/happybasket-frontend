@@ -1,6 +1,6 @@
 import { FaShoppingCart, FaUserCircle } from "react-icons/fa";
 
-function Navbar() {
+function Navbar({searchTerm,setSearchTerm}) {
   return (
     <nav className="navbar navbar-expand-lg bg-white shadow-sm px-4 py-1.5">
 
@@ -17,7 +17,9 @@ function Navbar() {
           type="text"
           className="form-control"
           placeholder="Search products..."
-          style={{ width: "350px" }}
+          value={searchTerm}
+          onChange={(e)=>setSearchTerm(e.target.value)}
+          style={{ width: "350px",borderColor:"green" }}
         />
 
         <FaShoppingCart

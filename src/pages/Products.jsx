@@ -99,6 +99,7 @@ function ProductPage() {
 const [products,setProducts]=useState([]);
 const [categories,setCategories]=useState([]);
 const [selectedCategory,setSelectedCategory]=useState("");
+const [searchTerm,setSearchTerm]=useState("");
 
 useEffect(()=>{
   loadProducts();
@@ -126,73 +127,91 @@ const loadCategories=async()=>{
 // console.log("Products:", products);
 // console.log("Categories:", categories);
 
-const filteredProducts =
-  selectedCategory === ""
-    ? products
-    : products.filter(
-        (product) =>
-          product.categoryName === selectedCategory
-      );
+// const filteredProducts =
+//   selectedCategory === ""
+//     ? products
+//     : products.filter(
+//         (product) =>
+//           product.categoryName === selectedCategory
+//       );
+
+const filteredProducts = products.filter((product) => {
+
+  const categoryMatch =
+    selectedCategory === ""
+      ? true
+      : product.categoryName === selectedCategory;
+
+  const searchMatch =
+    product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+  return categoryMatch && searchMatch;
+});
+
 
   return (
-    <>
-      <Navbar />
+  <>
+    <Navbar
+      searchTerm={searchTerm}
+      setSearchTerm={setSearchTerm}
+    />
 
-      <div className="container mt-5">
+    <div className="container mt-5">
 
-        {/* Heading + Dropdown */}
-        <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="d-flex justify-content-between align-items-center mb-3">
 
-          <h2 className="fw-bold m-0">
-            All Products
-          </h2>
+        <h2 className="fw-bold m-0">
+          All Products
+        </h2>
 
-        <select className="form-select w-auto"
-         value={selectedCategory}
-         onChange={(e)=>setSelectedCategory(e.target.value)}>
+        <select
+          className="form-select w-auto"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+        >
+          <option value="">All Categories</option>
 
-      <option value="">All Categories</option>
+          {categories.map((category) => (
+            <option
+              key={category.id}
+              value={category.name}
+            >
+              {category.name}
+            </option>
+          ))}
+        </select>
 
-       {categories.map((category) => (
-      <option
-      key={category.id}
-      value={category.name}
-    >
-      {category.name}
-      </option>
-      ))}
-     </select>
+      </div>
 
-        </div>
+      {/* Product Grid */}
 
-        {/* Product Grid */}
-        <div className="row g-3">
-          {/* <div className="card-body p-3 d-flex flex-column align-items-center text-center"> */}
+      <div className="row g-3">
 
-
-          {filteredProducts.map((product) => (
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product) => (
             <div
-              className="col-lg-3 col-md-2 col-sm-5"
+              className="col-lg-3 col-md-4 col-sm-6"
               key={product.id}
             >
-              <div className="card border-1 shadow-sm h-100"
-              style={{minHeight:"240px",
-                borderColor:'green'
-              }}>
-
-                <img
-                  src={product.image}
-                  alt={product.name}
+              <div
+                className="card border-1 shadow-sm h-100"
+                style={{
+                  minHeight: "240px",
+                  borderColor: "green",
+                }}
+              >
+                 <img src={product.image}  alt={product.name}
                   className="card-img-top p-3 mx-auto"
                   style={{
                     height: "100px",
                     width: "100px",
                     objectFit: "contain",
-                    
                   }}
                 />
 
-                <div className="card-body p-3 text-center" >
+                <div className="card-body p-3 text-center">
 
                   <h5 className="fw-bold mb-1">
                     {product.name}
@@ -207,20 +226,35 @@ const filteredProducts =
                   </h5>
 
                   <button className="btn btn-success fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn">
-                <FaShoppingBasket />
-                   Add to Cart 
+                    <FaShoppingBasket />
+                    Add to Cart
                   </button>
 
                 </div>
               </div>
             </div>
-          ))}
+          ))
+        ) : (
+          <div className="col-12 d-flex justify-content-center align-items-center ">
+            <div className="card border-danger shadow-sm text-center p-5"
+             style={{ maxWidth: "500px",    
+                      padding: "50px",
+                      backgroundColor: "#f8fff8",
+                      borderRadius: "15px"   }}>
+              <h3 className="text-danger">
+                Product Not Available ❌
+              </h3>
 
-        </div>
+              <p className="mb-0 text-muted">
+                Try searching another product.
+              </p>
+            </div>
+          </div>
+        )}
 
       </div>
-    </>
-  );
-}
 
+    </div>
+  </>
+)};
 export default ProductPage;
