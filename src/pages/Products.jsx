@@ -93,6 +93,8 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import { getAllProducts, getAllCategories } from "../services/productService";
 import {FaShoppingBasket} from 'react-icons/fa';
+import {useContext} from 'react';
+import { CartContext } from "../context/CartContext";
 import "../components/Styling.css";
 
 function ProductPage() {
@@ -100,6 +102,8 @@ const [products,setProducts]=useState([]);
 const [categories,setCategories]=useState([]);
 const [selectedCategory,setSelectedCategory]=useState("");
 const [searchTerm,setSearchTerm]=useState("");
+
+
 
 useEffect(()=>{
   loadProducts();
@@ -124,6 +128,14 @@ const loadCategories=async()=>{
     console.error("Error fetching categories:", error);
   }
 }
+
+// const {cartItems}=useContext(CartContext);
+// console.log(cartItems);
+
+// const {addToCart}=useContext(CartContext);
+const {cartItems,addToCart}=useContext(CartContext);
+console.log(cartItems);
+
 // console.log("Products:", products);
 // console.log("Categories:", categories);
 
@@ -225,7 +237,8 @@ const filteredProducts = products.filter((product) => {
                     ₹{product.price}
                   </h5>
 
-                  <button className="btn btn-success fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn">
+                  <button className="btn btn-success fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn"
+                  onClick={()=>addToCart(product)}>
                     <FaShoppingBasket />
                     Add to Cart
                   </button>
