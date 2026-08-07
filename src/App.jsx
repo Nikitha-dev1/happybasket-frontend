@@ -9,7 +9,8 @@ import HeroSlider from "./components/HeroSlider";
 import ProductPage from "./pages/Products";
 import Cart from './pages/Cart';
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import Profile from "./pages/Profile";
+import Orders from "./pages/Orders";
 function Layout() {
   const location = useLocation();
 
@@ -23,6 +24,8 @@ function Layout() {
         <Route path="/register" element={<AuthForm />} />
         <Route path="/products" element={<ProtectedRoute><ProductPage /></ProtectedRoute>} />
         <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
       </Routes>
     </>
   );

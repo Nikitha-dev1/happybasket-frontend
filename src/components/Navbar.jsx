@@ -44,6 +44,7 @@ function Navbar({searchTerm,setSearchTerm}) {
         <FaUserCircle
           size={28}
           style={{ cursor: "pointer" }}
+          onClick={()=>navigate("/profile")}
         />
       </div>
 
