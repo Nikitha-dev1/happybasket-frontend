@@ -290,7 +290,8 @@ function AuthForm() {
   };
 
   return (
-    <div className="auth-container">
+    <div className="auth-container"
+    style={{height:"100vh"}} >
       <ToastContainer
         position="top-right"
         autoClose={2000}

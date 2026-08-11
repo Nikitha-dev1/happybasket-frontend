@@ -1,18 +1,27 @@
 import {createContext,useState, useEffect} from 'react';
-
 export const CartContext=createContext();
 export const CartProvider=({children})=>{
+    const email=localStorage.getItem("email");
     const [cartItems,setCartItems]=useState(()=>{
-        const savedCart=localStorage.getItem("cartItems");
+        const savedCart=localStorage.getItem(`cartItems_${email}`);
         return savedCart ? JSON.parse(savedCart):[];
     });
 
+// export const CartContext=createContext();
+// export const CartProvider=({children})=>{
+    // const [cartItems,setCartItems]=useState(()=>{
+    //     const savedCart=localStorage.getItem("cartItems");
+    //     return savedCart ? JSON.parse(savedCart):[];
+    // });
+
     useEffect(()=>{
+        const email=localStorage.getItem("email");
+        if(email){
         localStorage.setItem(
-            "cartItems",
+            `cartItems_${email}`,
             JSON.stringify(cartItems)
         );
-    },[cartItems]);
+    }},[cartItems]);
 
 const addToCart=(product)=>{
     setCartItems((prev)=>
@@ -57,6 +66,11 @@ const removeItem=(productId)=>{
     setCartItems((prev)=>
     prev.filter((item)=>item.id !== productId))
 };
+
+const clearCart=()=>{
+    setCartItems([]);
+};
+
     return (
         <CartContext.Provider
         value={{
@@ -64,6 +78,7 @@ const removeItem=(productId)=>{
             addToCart,
             increaseQuantity,
             decreaseQuantity,removeItem,
+            clearCart
         }}>
             {children}
         </CartContext.Provider>

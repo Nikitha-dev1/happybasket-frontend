@@ -220,11 +220,13 @@
 
 
 
-import { useState, useContext } from "react";
+import { useState, useContext,useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import { CartContext } from "../context/CartContext";
 import profilepage from "../assets/profilepage.jpg";
+import {getMyOrders} from "../services/orderService";
+
 
 function Profile() {
   const navigate = useNavigate();
@@ -236,15 +238,31 @@ function Profile() {
   const email = localStorage.getItem("email");
 
   const cartCount = cartItems.length;
-  const orderCount = 0;
+  const [orders,setOrders]=useState([]);
 
   const handleLogout = () => {
     localStorage.clear();
     navigate("/login");
   };
+  useEffect(()=>{
+    loadOrders();
+  },[]);
 
+  const loadOrders=async()=>{
+    try{
+      const response=await getMyOrders();
+      setOrders(response.data);
+    }
+    catch(error){
+      console.error("Error fetching orders:",error);
+    }
+  };
   return (
-    <div className="container mt-4">
+
+    <div style={{ minHeight: "100vh",backgroundColor:"#edf8ef",
+      width:"100%",paddingTop:"10px",paddingBottom:"20px"
+     }}>
+    <div className="container">
 
       <h1 className="fw-bold">
         Welcome back, {userName}! 👋
@@ -260,7 +278,7 @@ function Profile() {
 
         <div className="col-md-3">
 
-          <div className="card shadow-sm h-100">
+          <div className="card shadow-sm h-100 border-success">
 
             <div className="card-body text-center">
 
@@ -293,7 +311,7 @@ function Profile() {
 
         <div className="col-md-4 ">
 
-          <div className="card shadow-sm h-100">
+          <div className="card shadow-sm h-100 border-success">
 
             <div className="card-body">
 
@@ -308,7 +326,7 @@ function Profile() {
 
               <div className="d-flex justify-content-between align-items-center py-3">
                 <span>📦 Orders</span>
-                <strong>{orderCount}</strong>
+                <strong>{orders.length}</strong>
               </div>
 
               <div className="d-flex justify-content-center gap-2 mt-4">
@@ -367,9 +385,9 @@ function Profile() {
 
       {showOrders && (
 
-        <div className="card shadow-sm mt-4">
+        <div className="card shadow-sm mt-4 border-success">
 
-          <div className="card-body">
+          <div className="card-body ">
 
             <h4 className="mb-3">
               Order History
@@ -389,19 +407,33 @@ function Profile() {
               </thead>
 
               <tbody>
-
-                <tr>
-
-                  <td
-                    colSpan="4"
-                    className="text-center text-muted py-4"
-                  >
-                    No orders placed yet.
-                  </td>
-
-                </tr>
-
-              </tbody>
+  {orders.length === 0 ? (
+    <tr>
+      <td
+        colSpan="4"
+        className="text-center text-muted py-4"
+      >
+        No orders placed yet.
+      </td>
+    </tr>
+  ) : (
+    orders.map((order) => (
+      <tr key={order.orderId}>
+        <td>{order.orderId}</td>
+        <td>
+          {new Date(order.orderDate)
+            .toLocaleDateString()}
+        </td>
+        <td>₹{order.totalAmount}</td>
+        <td>
+          <span className="badge bg-warning">
+            {order.status}
+          </span>
+        </td>
+      </tr>
+    ))
+  )}
+</tbody>
 
             </table>
 
@@ -411,6 +443,7 @@ function Profile() {
 
       )}
 
+    </div>
     </div>
   );
 }
