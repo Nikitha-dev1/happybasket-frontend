@@ -157,6 +157,10 @@ const filteredProducts = products.filter((product) => {
   const searchMatch =
     product.name
       .toLowerCase()
+      .split(" ")
+      .some((word) => word.startsWith(searchTerm.toLowerCase())) ||
+    product.categoryName
+      .toLowerCase()
       .includes(searchTerm.toLowerCase());
 
   return categoryMatch && searchMatch;
@@ -168,13 +172,27 @@ const filteredProducts = products.filter((product) => {
     <Navbar
       searchTerm={searchTerm}
       setSearchTerm={setSearchTerm}
+      className="navbar navbar-expand-lg shadow-sm"
+      style={{ backgroundColor: "#edf8ef",
+        borderBottom: "1px solid #198754",
+       }}
+        
+    
     />
+   
 
-    <div className="container mt-5">
+    <div style={{ minHeight: "100vh",backgroundColor:"#edf8ef",
+      width:"100%",paddingTop:"10px",paddingBottom:"20px"
+     }}>
+    <div className="container mt-3">
 
       <div className="d-flex justify-content-between align-items-center mb-3">
 
-        <h2 className="fw-bold m-0">
+        <h2 className="fw-bold m-0"
+        style={{color:"#198754",
+          fontSize:"1.8rem"
+        }}
+        >
           All Products
         </h2>
 
@@ -267,6 +285,7 @@ const filteredProducts = products.filter((product) => {
 
       </div>
 
+    </div>
     </div>
   </>
 )};

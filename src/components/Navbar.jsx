@@ -9,11 +9,14 @@ function Navbar({searchTerm,setSearchTerm}) {
   const navigate =useNavigate();
 
   return (
-    <nav className="navbar navbar-expand-lg bg-white shadow-sm px-4 py-1.5">
+    <nav className="navbar navbar-expand-lg  shadow-sm "
+    style={{background: "#edf8ef", borderBottom: "1px solid #198754",
+      padding: "10px 20px", display: "flex", alignItems: "center"
+    }}>
 
       <h3
         className="fw-bold text-success m-0"
-        // style={{ cursor: "none" }}
+        style={{fontSize:"2.5rem",cursor:"pointer"}}
       >
         HappyBasket 🛒
       </h3>
