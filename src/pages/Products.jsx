@@ -96,6 +96,7 @@ import {FaShoppingBasket} from 'react-icons/fa';
 import {useContext} from 'react';
 import { CartContext } from "../context/CartContext";
 import "../components/Styling.css";
+import "../pages/Products.css";
 
 function ProductPage() {
 const [products,setProducts]=useState([]);
@@ -226,7 +227,7 @@ const filteredProducts = products.filter((product) => {
               key={product.id}
             >
               <div
-                className="card border-1 shadow-sm h-100"
+                className="card border-1 shadow-sm h-100 product-card"
                 style={{
                   minHeight: "240px",
                   borderColor: "green",
@@ -247,18 +248,30 @@ const filteredProducts = products.filter((product) => {
                     {product.name}
                   </h5>
 
-                  <p className="text-muted mb-2">
-                    {product.categoryName}
+                  <p className="text-muted mb-1">
+                    {product.description}
                   </p>
+                  <p className="fw-semibold mb-2"
+                  style={{color:product.availability==="In Stock" ? "#198754":"#dc3545"}}>
+                    {product.availability==="In Stock" ? "In Stock ✅":"Out of Stock ❌"}
+                  </p>
+
+                  {product.stockQuantity>0 && product.stockQuantity <=5 (
+                    <div classname="mb-2">
+                      <span className="badge bg-warning text-dark">Only few left 🔥</span>
+                    </div>
+                  )}
 
                   <h5 className="text-success mb-3">
                     ₹{product.price}
                   </h5>
 
-                  <button className="btn btn-success fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn"
+                  <button className={`fw-bold btn-sm w-100 d-flex align-items-center justify-content-center gap-2 cart-btn
+                   ${product.stockQuantity===0? "btn btn-secondary":"btn btn-success"}`}
                   onClick={()=>addToCart(product)}>
                     <FaShoppingBasket />
-                    Add to Cart
+                    {product.stockQuantity===0? "Out of Stock" : "Add to Cart"}
+                    {/* Add to Cart */}
                   </button>
 
                 </div>
