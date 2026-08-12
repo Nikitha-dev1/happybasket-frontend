@@ -253,11 +253,11 @@ const filteredProducts = products.filter((product) => {
                   </p>
                   <p className="fw-semibold mb-2"
                   style={{color:product.availability==="In Stock" ? "#198754":"#dc3545"}}>
-                    {product.availability==="In Stock" ? "In Stock ✅":"Out of Stock ❌"}
+                    {product.availability==="Only few left" ? "#ff9800":"#dc3545"}
                   </p>
 
-                  {product.stockQuantity>0 && product.stockQuantity <=5 (
-                    <div classname="mb-2">
+                  {product.stockQuantity>0 && product.stockQuantity <=5 &&(
+                    <div className="mb-2">
                       <span className="badge bg-warning text-dark">Only few left 🔥</span>
                     </div>
                   )}

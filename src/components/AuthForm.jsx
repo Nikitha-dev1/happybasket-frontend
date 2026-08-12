@@ -251,9 +251,16 @@ function AuthForm() {
         localStorage.setItem("role", user.role);
 
         toast.success("Logged in successfully ✅");
+ 
 
+        console.log("Logged User:",user);
+        console.log("Role:",user.role);
         setTimeout(() => {
-          navigate("/products");
+          if(user.role === "Admin") {
+            navigate("/admin");
+          }else{
+            navigate("/products");
+          }
         }, 1500);
 
       } else {
