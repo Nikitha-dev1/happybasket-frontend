@@ -1,5 +1,5 @@
 import {useState} from "react";
-
+import AdminProducts from "./AdminProducts";
 
 function AdminDashboard() {
   const [activeMenu, setActiveMenu] = useState("dashboard");
@@ -54,12 +54,13 @@ function AdminDashboard() {
                 >📊 Dashboard</button>
             
             <button className={`btn text-start ${
-               activeMenu === "products"
+              activeMenu === "products" 
                 ? "btn-light text-success"
                     : "btn-success text-white"
                     }`}
                 onClick={() => setActiveMenu("products")}
                 > 🛒Products</button>
+
 
             <button className={`btn text-start ${
                activeMenu === "orders"
@@ -96,9 +97,12 @@ function AdminDashboard() {
         className="flex-grow-1 p-5"
         style={{
           backgroundColor: "#edf8ef",
-          overflow: "auto",
+          overflow: "hidden",
         }}
       >
+        
+        {activeMenu === "dashboard" && (
+                <>
         <h1
           className="fw-bold text-success mb-3"
           style={{ fontSize: "2rem" }}
@@ -180,40 +184,26 @@ function AdminDashboard() {
                 <h4 className="text-primary fw-bold">
                   10
                 </h4>
-              </div>
+              </div>             
             </div>
+        
           </div>
         </div>
+    
+    </>
+        )}
 
-        {/* Recent Activity Section */}
-        <div
-          className="card shadow-sm mt-5"
-          style={{
-            borderRadius: "15px",
-          }}
-        >
-          {/* <div className="card-body">
-            <h4 className="fw-bold text-success mb-3">
-              Recent Activity
-            </h4>
+    {activeMenu==="products" && (
+        <AdminProducts/>
+    )}
 
-            <ul className="list-group">
-              <li className="list-group-item">
-                ✅ New order placed
-              </li>
+      
+         
 
-              <li className="list-group-item">
-                ✅ Product stock updated
-              </li>
 
-              <li className="list-group-item">
-                ✅ New user registered
-              </li>
-            </ul>
-          </div> */}
-        </div>
+     </div> 
       </div>
-    </div>
+    
   );
 }
 
